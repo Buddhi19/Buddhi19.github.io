@@ -1,0 +1,222 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.6rem 1rem 1.2rem;
+  position: relative;
+  isolation: isolate;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  inset: -70px -30px;
+  background:
+    radial-gradient(220px 220px at 16% 16%, rgba(9, 135, 242, 0.15), transparent 68%),
+    radial-gradient(220px 220px at 84% 18%, rgba(85, 172, 255, 0.12), transparent 72%),
+    radial-gradient(280px 220px at 50% 98%, rgba(9, 135, 242, 0.08), transparent 74%);
+  opacity: 0.76;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body[data-theme='dark'] .container::before {
+  opacity: 0.22;
+}
+
+.list {
+  width: 100%;
+  max-width: min(1120px, 95vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+  border-radius: 24px;
+  border: 1px solid rgba(9, 135, 242, 0.14);
+  background:
+    radial-gradient(280px 160px at 0% 0%, rgba(9, 135, 242, 0.1), transparent 72%),
+    linear-gradient(145deg, rgba(249, 252, 255, 0.95), rgba(241, 247, 255, 0.9));
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+body[data-theme='dark'] .card {
+  background:
+    radial-gradient(280px 160px at 0% 0%, rgba(78, 168, 255, 0.11), transparent 72%),
+    linear-gradient(145deg, rgba(29, 35, 49, 0.95), rgba(17, 21, 31, 0.98));
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+}
+
+.identity {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.logo {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  justify-self: center;
+  filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.12));
+}
+
+.logoFallback {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  border-radius: 24px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--btn-color);
+  background: color-mix(in srgb, var(--btn-color) 14%, white 86%);
+}
+
+body[data-theme='dark'] .logoFallback {
+  background: color-mix(in srgb, var(--btn-color) 18%, rgba(255, 255, 255, 0.06));
+}
+
+.identityText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+  min-width: 0;
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.8rem;
+  align-items: center;
+}
+
+.date,
+.location {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.date {
+  color: var(--btn-color);
+}
+
+.location {
+  color: rgba(17, 24, 39, 0.58);
+}
+
+body[data-theme='dark'] .location {
+  color: rgba(226, 232, 240, 0.68);
+}
+
+.role {
+  margin: 0;
+  font-size: 1.18rem;
+  line-height: 1.08;
+  font-weight: 800;
+  color: var(--text-color);
+}
+
+.company {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.32;
+  font-weight: 650;
+  color: rgba(17, 24, 39, 0.82);
+}
+
+body[data-theme='dark'] .company {
+  color: rgba(241, 245, 249, 0.82);
+}
+
+.details {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.details li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.88rem;
+  line-height: 1.42;
+  color: rgba(17, 24, 39, 0.78);
+}
+
+.details li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.48rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--btn-color);
+  box-shadow: 0 0 0 3px rgba(9, 135, 242, 0.12);
+}
+
+body[data-theme='dark'] .details li {
+  color: rgba(226, 232, 240, 0.82);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 1.4rem 0.9rem 1rem;
+  }
+
+  .list {
+    gap: 0.7rem;
+  }
+
+  .card {
+    padding: 0.85rem 0.9rem;
+    border-radius: 20px;
+  }
+
+  .identity {
+    grid-template-columns: 76px 1fr;
+    gap: 0.7rem;
+    align-items: center;
+  }
+
+  .logo {
+    width: 68px;
+    height: 68px;
+  }
+
+  .logoFallback {
+    width: 64px;
+    height: 64px;
+    font-size: 1.35rem;
+    border-radius: 18px;
+  }
+
+  .role {
+    font-size: 1.02rem;
+  }
+
+  .company,
+  .details li {
+    font-size: 0.84rem;
+  }
+
+  .date,
+  .location {
+    font-size: 0.68rem;
+  }
+}

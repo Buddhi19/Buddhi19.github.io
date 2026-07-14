@@ -1,0 +1,160 @@
+/* Section */
+.container {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1.4rem 2.6rem;
+  gap: 2.5rem;
+  text-align: center;
+  animation: contactFade 0.8s ease;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  inset: -80px -40px;
+  background:
+    radial-gradient(260px 260px at 24% 20%, rgba(9, 135, 242, 0.16), transparent 72%),
+    radial-gradient(260px 240px at 78% 24%, rgba(85, 172, 255, 0.12), transparent 74%),
+    radial-gradient(360px 340px at 50% 120%, rgba(9, 135, 242, 0.08), transparent 78%);
+  opacity: 0.78;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body[data-theme='dark'] .container::before { opacity: 0.24; }
+
+form {
+  width: min(720px, 96vw);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 1.8rem;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(247, 250, 255, 0.92), rgba(255, 255, 255, 0.82));
+  border: 1px solid rgba(9, 135, 242, 0.14);
+  box-shadow: 0 22px 46px rgba(15, 23, 42, 0.08);
+  opacity: 0;
+  transform: translateY(16px);
+  animation: formRise 0.85s ease forwards;
+}
+
+body[data-theme='dark'] form {
+  background: linear-gradient(135deg, rgba(36, 42, 58, 0.88), rgba(18, 20, 27, 0.95));
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.48);
+}
+
+textarea,
+input:not([type='submit']) {
+  height: 52px;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(9, 135, 242, 0.18);
+  background: rgba(255, 255, 255, 0.94);
+  color: rgba(17, 24, 39, 0.8);
+  font-size: 1rem;
+  font-family: 'Rubik', system-ui, sans-serif;
+  transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+  padding: 1rem;
+}
+
+textarea:focus,
+input:not([type='submit']):focus {
+  outline: none;
+  border-color: rgba(9, 135, 242, 0.55);
+  box-shadow: 0 0 0 4px rgba(9, 135, 242, 0.15);
+  background: rgba(255, 255, 255, 0.98);
+}
+
+body[data-theme='dark'] textarea,
+body[data-theme='dark'] input:not([type='submit']) {
+  background: rgba(24, 27, 36, 0.85);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(226, 232, 240, 0.9);
+}
+
+body[data-theme='dark'] textarea:focus,
+body[data-theme='dark'] input:not([type='submit']):focus {
+  box-shadow: 0 0 0 4px rgba(66, 153, 255, 0.18);
+}
+
+::placeholder { color: rgba(17, 24, 39, 0.5); }
+body[data-theme='dark'] ::placeholder { color: rgba(226, 232, 240, 0.5); }
+
+input[type='submit'] {
+  align-self: center;
+  padding: 0.85rem 2.6rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #0b82f6, #3aa9ff);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 18px 32px rgba(11, 130, 246, 0.28);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+input[type='submit']:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 38px rgba(11, 130, 246, 0.32);
+}
+
+input[type='submit']:active {
+  transform: translateY(1px);
+  box-shadow: 0 14px 26px rgba(11, 130, 246, 0.24);
+}
+
+@keyframes contactFade {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes formRise {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  form {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (width >= 960px) {
+  form {
+    width: min(680px, 100%);
+    padding: 2.4rem 2.6rem;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 3rem 1.1rem; }
+  .container::before { inset: -60px -24px; }
+  form {
+    padding: 1.6rem 1.25rem;
+    gap: 20px;
+    border-radius: 18px;
+  }
+  textarea,
+  input:not([type='submit']) {
+    font-size: 0.95rem;
+    height: 48px;
+  }
+  textarea { min-height: 140px; }
+  input[type='submit'] { width: 100%; max-width: 260px; }
+}

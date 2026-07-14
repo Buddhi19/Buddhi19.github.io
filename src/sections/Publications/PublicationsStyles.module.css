@@ -1,0 +1,96 @@
+/* Container */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+.group { width: 100%; max-width: min(1320px, 96vw); }
+
+.group + .group { margin-top: 24px; }
+
+.groupTitle {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.98rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* List */
+.pubList {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pubItem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 14px;
+  padding: 0.95rem 1.05rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(246, 250, 255, 0.92), rgba(255, 255, 255, 0.86));
+  border: 1px solid rgba(9, 135, 242, 0.12);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.pubItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+}
+
+body[data-theme='dark'] .pubItem {
+  background: linear-gradient(135deg, rgba(36, 42, 58, 0.9), rgba(18, 20, 27, 0.94));
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body[data-theme='dark'] .pubItem:hover {
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.4);
+}
+
+.code {
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.1rem;
+  height: 1.5rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--btn-color);
+  background: color-mix(in srgb, var(--btn-color) 14%, transparent);
+}
+
+.content { display: flex; flex-direction: column; gap: 4px; }
+
+.title {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.title:hover { text-decoration: underline; }
+
+.authors { opacity: 0.82; font-size: 0.92em; }
+
+.you { color: var(--btn-color); font-weight: 500; }
+
+.meta { color: rgba(17,24,39,0.68); font-weight: 500; font-size: 0.9em; }
+body[data-theme='dark'] .meta { color: rgba(226,232,240,0.72); }
+
+@media (width >= 900px) {
+  .groupTitle { font-size: 1.05rem; }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 2.2rem 1.15rem; }
+  .pubItem { padding: 0.9rem 1rem; border-radius: 14px; }
+}
