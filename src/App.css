@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --background-color: #f6f9ff;
   --btn-color: #0987f2;
   --btn-text-color: #fff;
@@ -6,16 +7,6 @@
   --text-color: #172036;
   --form-text-color: #4a566b;
   --footer-text-color: #6c7483;
-}
-
-[data-theme='dark'] {
-  --background-color: #101522;
-  --btn-color: #4ea8ff;
-  --btn-text-color: #0d1522;
-  --project-card-bg: #fff;
-  --text-color: #f4f7ff;
-  --form-text-color: #e2e7ff;
-  --footer-text-color: #9aa3b8;
 }
 
 body {
@@ -28,11 +19,20 @@ body {
   overflow-x: hidden;
 }
 
-body[data-theme='dark'] {
-  background: linear-gradient(180deg, rgba(13, 18, 30, 0.94) 0%, rgba(13, 18, 30, 0.9) 40%, rgba(8, 11, 19, 0.96) 100%);
+/* Shared entrance animation; set --i to stagger siblings.
+   The fill mode is "backwards" so hover transforms work once it has finished. */
+.reveal {
+  animation: rise 0.6s ease backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
 }
 
-html { scroll-behavior: smooth; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+}
 
 #root {
   display: flex;

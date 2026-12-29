@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import styles from './NavBar.module.css';
-import { useTheme } from '../../common/ThemeContext.jsx';
-import sun from '../../assets/sun.svg';
-import moon from '../../assets/moon.svg';
 import CV from '../../assets/cv.pdf';
 
 const NAV_ITEMS = [
@@ -16,10 +13,7 @@ const NAV_ITEMS = [
 ];
 
 function NavBar() {
-  const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
-
-  const icon = theme === 'light' ? moon : sun;
 
   const getLinkClassName = ({ isActive }) =>
     [styles.link, isActive && styles.linkActive].filter(Boolean).join(' ');
@@ -53,9 +47,6 @@ function NavBar() {
           <a href={CV} target="_blank" rel="noreferrer" className={styles.cvLink}>
             CV
           </a>
-          <button className={styles.themeBtn} aria-label="Toggle theme" onClick={toggleTheme}>
-            <img className={styles.icon} src={icon} alt="Theme toggle" />
-          </button>
           <button
             className={styles.menuBtn}
             aria-label="Menu"

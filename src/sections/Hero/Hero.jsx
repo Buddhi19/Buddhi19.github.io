@@ -1,21 +1,10 @@
 import styles from './HeroStyles.module.css';
-// import FallingStars from './FallingStars';
 import heroImg from '../../assets/dp.jpeg';
-import twitterLight from '../../assets/twitter-light.svg';
-import twitterDark from '../../assets/twitter-dark.svg';
-import githubLight from '../../assets/github-light.svg';
-import githubDark from '../../assets/github-dark.svg';
-import linkedinLight from '../../assets/linkedin-light.svg';
-import linkedinDark from '../../assets/linkedin-dark.svg';
-import { useTheme } from '../../common/ThemeContext';
+import twitterIcon from '../../assets/twitter-light.svg';
+import githubIcon from '../../assets/github-light.svg';
+import linkedinIcon from '../../assets/linkedin-light.svg';
 
 function Hero({ compact = false, embedded = false }) {
-  const { theme } = useTheme();
-
-  const twitterIcon = theme === 'light' ? twitterLight : twitterDark;
-  const githubIcon = theme === 'light' ? githubLight : githubDark;
-  const linkedinIcon = theme === 'light' ? linkedinLight : linkedinDark;
-
   return (
     <section
       id="hero"
@@ -27,16 +16,14 @@ function Hero({ compact = false, embedded = false }) {
         .filter(Boolean)
         .join(' ')}
     >
-      {/* <FallingStars theme={theme}/> */}
-      <div className={styles.colorModeContainer}>
+      <div className={`${styles.portrait} reveal`}>
         <img src={heroImg} className={styles.hero} alt="Profile picture of Buddhi Wijenayake" />
       </div>
-      <div className={styles.info}>
+      <div className={`${styles.info} reveal`} style={{ '--i': 1 }}>
         <h1>
           Buddhi
           Wijenayake
         </h1>
-        {/* <h2>Incoming PhD Student at Johns Hopkings University</h2> */}
         <div className={styles.socials}>
           <a href="https://twitter.com/Buddhi1100" target="_blank" rel="noreferrer">
             <img src={twitterIcon} alt="Twitter icon" />
@@ -63,7 +50,7 @@ function Hero({ compact = false, embedded = false }) {
           </a>
         </div>
         <p className={styles.description}>
-          I am an incoming Ph.D. student in Electrical and Computer Engineering at VIU Lab,{' '}
+          I am a Ph.D. student in Electrical and Computer Engineering at VIU Lab,{' '}
           <a href="https://www.jhu.edu/" target="_blank" rel="noreferrer">
             Johns Hopkins University
           </a>

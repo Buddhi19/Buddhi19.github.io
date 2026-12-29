@@ -20,10 +20,6 @@
   pointer-events: none;
 }
 
-body[data-theme='dark'] .container::before {
-  opacity: 0.22;
-}
-
 .awardList {
   list-style: none;
   margin: 0;
@@ -72,19 +68,11 @@ body[data-theme='dark'] .container::before {
   white-space: nowrap;
 }
 
-body[data-theme='dark'] .date {
-  color: rgba(226, 232, 240, 0.6);
-}
-
 .details {
   margin: 0.18rem 0 0;
   font-size: 0.8rem;
   line-height: 1.3;
   color: rgba(17, 24, 39, 0.7);
-}
-
-body[data-theme='dark'] .details {
-  color: rgba(226, 232, 240, 0.75);
 }
 
 @media (max-width: 640px) {

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import styles from './EducationStyles.module.css';
+import jhuLogo from '../../assets/jhu_logo.png';
 import uopLogo from '../../assets/uop_logo.png';
 import sylvestersLogo from '../../assets/sylvesters.png';
 
@@ -35,7 +36,34 @@ function Education() {
       <h1 className="sectionTitle">Education</h1>
 
       <div className={styles.grid}>
-        <article className={`${styles.card} ${styles.primaryCard}`}>
+        <article className={`${styles.card} reveal`}>
+          <div className={styles.identity}>
+            <img
+              src={jhuLogo}
+              alt="Johns Hopkins University shield"
+              className={styles.logo}
+            />
+
+            <div className={styles.identityText}>
+              <p className={styles.eyebrow}>2026 - Present</p>
+              <h2 className={styles.title}>Johns Hopkins University, USA</h2>
+              <p className={styles.degreeLine}>
+                Doctor of Philosophy (Ph.D.)
+              </p>
+              <p className={styles.supportingLine}>
+                Electrical and Computer Engineering
+              </p>
+            </div>
+          </div>
+
+          <ul className={styles.bullets}>
+            <li>
+              Vision and Image Understanding (VIU) Lab, advised by Prof. Vishal M. Patel
+            </li>
+          </ul>
+        </article>
+
+        <article className={`${styles.card} reveal`} style={{ '--i': 1 }}>
           <div className={styles.identity}>
             <img
               src={uopLogo}
@@ -55,19 +83,9 @@ function Education() {
             </div>
           </div>
 
-          <div className={styles.factRow}>
-            <span className={styles.factChip}>First Class Honors</span>
-            <span className={styles.factChip}>GPA 3.85/4.00</span>
-            <span className={styles.factChip}>English Medium</span>
-          </div>
-
           <ul className={styles.bullets}>
-            <li>
-              Degree program assessed in English and accredited under the Washington Accord.
-            </li>
-            <li>
-              Academic performance recognized with a strong specialization record in Electrical and Electronic Engineering.
-            </li>
+            <li>First Class Honours</li>
+            <li>GPA: 3.85/4.00</li>
           </ul>
 
           <Link className={styles.link} to="/academic-record">
@@ -75,7 +93,7 @@ function Education() {
           </Link>
         </article>
 
-        <article className={`${styles.card} ${styles.secondaryCard}`}>
+        <article className={`${styles.card} reveal`} style={{ '--i': 2 }}>
           <div className={styles.identity}>
             <img
               src={sylvestersLogo}

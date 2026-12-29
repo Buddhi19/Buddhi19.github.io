@@ -20,12 +20,3 @@
   font-size: 0.95rem;
   line-height: 1.6;
 }
-
-body[data-theme='dark'] .container {
-  color: rgba(226, 232, 240, 0.7);
-}
-
-body[data-theme='dark'] .container::before {
-  background: linear-gradient(180deg, rgba(66, 153, 255, 0.18), transparent 55%);
-  opacity: 0.45;
-}

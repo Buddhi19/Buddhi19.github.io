@@ -2,6 +2,12 @@ import styles from './NewsStyles.module.css';
 
 const NEWS = [
   {
+    id: '2026-08-fellowship',
+    date: '2026-08-01', // only used for ordering
+    title: 'Awarded the Kai Pan and Li Wang Fellowship for the 2026–2027 academic year 🎉',
+    tag: 'Award',
+  },
+  {
     id: '2026-05-igarss',
     date: '2026-05-01',
     title: 'Two papers accepted at IGARSS 2026 🎉',
@@ -95,8 +101,8 @@ function News({ compact = false, embedded = false }) {
         .join(' ')}
     >
       <h1 className={compact ? `${styles.compactTitle} sectionTitle` : 'sectionTitle'}>News</h1>
-      {NEWS_BY_YEAR.map(([year, items]) => (
-        <div key={year} className={styles.yearGroup}>
+      {NEWS_BY_YEAR.map(([year, items], idx) => (
+        <div key={year} className={`${styles.yearGroup} reveal`} style={{ '--i': idx + 2 }}>
           <h2 className={styles.yearTitle}>{year}</h2>
           <ul className={styles.newsList}>
             {items.map((n) => (

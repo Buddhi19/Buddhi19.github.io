@@ -20,10 +20,6 @@
   pointer-events: none;
 }
 
-body[data-theme='dark'] .container::before {
-  opacity: 0.22;
-}
-
 .list {
   width: 100%;
   max-width: min(1120px, 95vw);
@@ -44,14 +40,6 @@ body[data-theme='dark'] .container::before {
     linear-gradient(145deg, rgba(249, 252, 255, 0.95), rgba(241, 247, 255, 0.9));
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
   backdrop-filter: blur(8px);
-}
-
-body[data-theme='dark'] .card {
-  background:
-    radial-gradient(280px 160px at 0% 0%, rgba(78, 168, 255, 0.11), transparent 72%),
-    linear-gradient(145deg, rgba(29, 35, 49, 0.95), rgba(17, 21, 31, 0.98));
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
 }
 
 .identity {
@@ -80,10 +68,6 @@ body[data-theme='dark'] .card {
   font-weight: 800;
   color: var(--btn-color);
   background: color-mix(in srgb, var(--btn-color) 14%, white 86%);
-}
-
-body[data-theme='dark'] .logoFallback {
-  background: color-mix(in srgb, var(--btn-color) 18%, rgba(255, 255, 255, 0.06));
 }
 
 .identityText {
@@ -117,10 +101,6 @@ body[data-theme='dark'] .logoFallback {
   color: rgba(17, 24, 39, 0.58);
 }
 
-body[data-theme='dark'] .location {
-  color: rgba(226, 232, 240, 0.68);
-}
-
 .role {
   margin: 0;
   font-size: 1.18rem;
@@ -135,10 +115,6 @@ body[data-theme='dark'] .location {
   line-height: 1.32;
   font-weight: 650;
   color: rgba(17, 24, 39, 0.82);
-}
-
-body[data-theme='dark'] .company {
-  color: rgba(241, 245, 249, 0.82);
 }
 
 .details {
@@ -168,10 +144,6 @@ body[data-theme='dark'] .company {
   border-radius: 50%;
   background: var(--btn-color);
   box-shadow: 0 0 0 3px rgba(9, 135, 242, 0.12);
-}
-
-body[data-theme='dark'] .details li {
-  color: rgba(226, 232, 240, 0.82);
 }
 
 @media (max-width: 640px) {

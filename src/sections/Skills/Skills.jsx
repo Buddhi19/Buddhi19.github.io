@@ -1,8 +1,6 @@
 import styles from './SkillsStyles.module.css';
-import checkMarkIcondark from '../../assets/checkmark-dark.svg';
-import checkMarkIconlight from '../../assets/checkmark-light.svg';
+import checkMarkIcon from '../../assets/checkmark-light.svg';
 import SkillList from '../../common/SkillList';
-import { useTheme } from '../../common/ThemeContext';
 
 const GROUPS = [
   {
@@ -39,14 +37,11 @@ const GROUPS = [
 ];
 
 function Skills() {
-  const { theme } = useTheme();
-  const checkMarkIcon = theme === 'dark' ? checkMarkIcondark : checkMarkIconlight;
-
   return (
     <section id="skills" className={styles.container}>
       <h1 className="sectionTitle">Skills</h1>
       {GROUPS.map((group, idx) => (
-        <div key={group.title} className={styles.group}>
+        <div key={group.title} className={`${styles.group} reveal`} style={{ '--i': idx }}>
           <h2 className={styles.groupTitle}>{group.title}</h2>
           <div className={styles.skillList}>
             {group.items.map((skill) => (

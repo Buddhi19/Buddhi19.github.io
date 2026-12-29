@@ -1,6 +1,7 @@
 import styles from './workstyles.module.css';
 import marcLogo from '../../assets/marc.png';
 import uopLogo from '../../assets/uop_logo.png';
+import swartupLogo from '../../assets/swartup.png';
 import vegaLogo from '../../assets/vega.png';
 
 const EXPERIENCES = [
@@ -8,7 +9,7 @@ const EXPERIENCES = [
     role: 'Research Assistant',
     company: 'Multidisciplinary AI Research Centre, University of Peradeniya',
     location: 'Peradeniya, Sri Lanka',
-    date: 'Nov 2025 - Present',
+    date: 'Nov 2025 - May 2026',
     logo: marcLogo,
     logoAlt: 'MARC logo',
     details: [
@@ -44,6 +45,8 @@ const EXPERIENCES = [
     company: 'SwartUp (PVT) Limited',
     location: 'Remote',
     date: 'Jul 2024 - Nov 2024',
+    logo: swartupLogo,
+    logoAlt: 'SwartUp logo',
     details: [
       'Developed software for a Smart Home system using the Zephyr RTOS.',
       'Designed and implemented both hardware and embedded software for a Smart City sensor node.',
@@ -62,9 +65,9 @@ const EXPERIENCES = [
   },
 ];
 
-function ExperienceCard({ exp }) {
+function ExperienceCard({ exp, index }) {
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} reveal`} style={{ '--i': index }}>
       <div className={styles.identity}>
         {exp.logo ? (
           <img src={exp.logo} alt={exp.logoAlt} className={styles.logo} />
@@ -99,8 +102,8 @@ function Work() {
       <h1 className="sectionTitle">Experience</h1>
 
       <div className={styles.list}>
-        {EXPERIENCES.map((exp) => (
-          <ExperienceCard key={`${exp.role}-${exp.date}`} exp={exp} />
+        {EXPERIENCES.map((exp, idx) => (
+          <ExperienceCard key={`${exp.role}-${exp.date}`} exp={exp} index={idx} />
         ))}
       </div>
     </section>

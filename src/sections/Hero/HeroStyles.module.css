@@ -10,7 +10,6 @@
   padding: 3.5rem 1.5rem 3rem;
   position: relative;
   overflow: hidden;
-  animation: heroFade 0.8s ease;
 }
 
 .compact {
@@ -34,15 +33,7 @@
   backdrop-filter: none;
 }
 
-body[data-theme='dark'] .compact {
-  background:
-    radial-gradient(280px 180px at 15% 10%, rgba(78, 168, 255, 0.12), transparent 70%),
-    linear-gradient(135deg, rgba(25, 31, 44, 0.92), rgba(16, 21, 34, 0.94));
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.34);
-}
-
-.colorModeContainer {
+.portrait {
   position: relative;
   display: flex;
   justify-content: center;
@@ -59,10 +50,6 @@ body[data-theme='dark'] .compact {
   animation: heroFloat 9s ease-in-out infinite;
 }
 
-body[data-theme='dark'] .hero {
-  border-color: color-mix(in srgb, var(--btn-color) 30%, rgba(16, 21, 34, 0.9));
-}
-
 .compact .hero {
   width: clamp(150px, 20vw, 210px);
   border-width: 4px;
@@ -76,7 +63,6 @@ body[data-theme='dark'] .hero {
   max-width: 62ch;
   position: relative;
   z-index: 1;
-  animation: infoRise 0.9s ease;
 }
 
 .compact .info {
@@ -127,7 +113,6 @@ body[data-theme='dark'] .hero {
   background: rgba(255, 255, 255, 0.75);
   box-shadow: 0 12px 20px rgba(15, 23, 42, 0.12);
   transition: transform 160ms ease, box-shadow 160ms ease;
-  animation: glowPulse 7s ease-in-out infinite;
 }
 
 .compact .socials a {
@@ -180,41 +165,14 @@ body[data-theme='dark'] .hero {
   padding: 0.95rem 1rem 0.55rem;
 }
 
-body[data-theme='dark'] .socials a {
-  background: rgba(36, 42, 58, 0.88);
-  box-shadow: 0 16px 26px rgba(0, 0, 0, 0.46);
+@media (prefers-reduced-motion: reduce) {
+  .hero { animation: none; }
 }
-
-body[data-theme='dark'] .description { color: rgba(226, 232, 240, 0.82); }
 
 @keyframes heroFloat {
   0% { transform: translateY(0); }
   50% { transform: translateY(-12px); }
   100% { transform: translateY(0); }
-}
-
-@keyframes heroFade {
-  0% { opacity: 0; transform: translateY(24px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes infoRise {
-  0% { opacity: 0; transform: translateY(18px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes glowPulse {
-  0%, 100% { box-shadow: 0 12px 20px rgba(15, 23, 42, 0.12); }
-  50% { box-shadow: 0 16px 28px rgba(9, 135, 242, 0.2); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .container,
-  .hero,
-  .info,
-  .socials a {
-    animation: none;
-  }
 }
 
 @media (width >= 800px) {

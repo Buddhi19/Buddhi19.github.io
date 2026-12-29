@@ -1,6 +1,7 @@
+import { useEffect } from 'react';
 import './App.css';
 import NavBar from './components/NavBar/NavBar.jsx';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home.jsx';
 import SectionPage from './pages/SectionPage.jsx';
 import CoursesPage from './pages/CoursesPage.jsx';
@@ -14,6 +15,13 @@ import Extra from './sections/Extra/Extra.jsx';
 import Contact from './sections/Contact/Contact.jsx';
 
 function App() {
+  const { pathname } = useLocation();
+
+  // The router keeps the old scroll position, so start each page at the top.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <>
       <NavBar />

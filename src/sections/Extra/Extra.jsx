@@ -42,12 +42,12 @@ function Extra() {
     <section id="extra" className={styles.container}>
       <h1 className="sectionTitle">Extra Curricular</h1>
       <div className={styles.grid}>
-        {GROUPS.map((group) => (
-          <article key={group.title} className={styles.card}>
+        {GROUPS.map((group, idx) => (
+          <article key={group.title} className={`${styles.card} reveal`} style={{ '--i': idx }}>
             <h2 className={styles.title}>{group.title}</h2>
             <ul className={styles.list}>
-              {group.items.map((item, idx) => (
-                <li key={idx}>{item}</li>
+              {group.items.map((item) => (
+                <li key={item}>{item}</li>
               ))}
             </ul>
             {group.links && group.links.length > 0 && (

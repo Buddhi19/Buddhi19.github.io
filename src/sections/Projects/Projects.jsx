@@ -134,7 +134,7 @@ function Projects() {
       <h1 className="sectionTitle">Selected Projects</h1>
       <div className={styles.projectsContainer}>
         {projects.map((proj, idx) => (
-          <article key={idx} className={styles.project}>
+          <article key={idx} className={`${styles.project} reveal`} style={{ '--i': idx }}>
             {proj.img && (
               <div className={styles.thumbWrap}>
                 <img src={proj.img} className={styles.thumb} alt={proj.title} />

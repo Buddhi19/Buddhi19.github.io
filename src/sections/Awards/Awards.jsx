@@ -99,8 +99,8 @@ function Awards() {
       <h1 className="sectionTitle">Honors &amp; Awards</h1>
 
       <ul className={styles.awardList}>
-        {AWARDS.map((item) => (
-          <li key={`${item.title}-${item.date}`} className={styles.awardItem}>
+        {AWARDS.map((item, idx) => (
+          <li key={`${item.title}-${item.date}`} className={`${styles.awardItem} reveal`} style={{ '--i': idx }}>
             <div className={styles.awardTop}>
               <h3 className={styles.title}>{item.title}</h3>
               <span className={styles.date}>{item.date}</span>
