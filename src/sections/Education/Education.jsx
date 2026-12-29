@@ -48,7 +48,7 @@ function Education() {
               <p className={styles.eyebrow}>2026 - Present</p>
               <h2 className={styles.title}>Johns Hopkins University, USA</h2>
               <p className={styles.degreeLine}>
-                Doctor of Philosophy (Ph.D.)
+                PhD Student
               </p>
               <p className={styles.supportingLine}>
                 Electrical and Computer Engineering
@@ -60,6 +60,7 @@ function Education() {
             <li>
               Vision and Image Understanding (VIU) Lab, advised by Prof. Vishal M. Patel
             </li>
+            <li>Research interests: Computer Vision and Deep Learning</li>
           </ul>
         </article>
 
@@ -86,6 +87,9 @@ function Education() {
           <ul className={styles.bullets}>
             <li>First Class Honours</li>
             <li>GPA: 3.85/4.00</li>
+            <li>
+              Supervisors: Prof. Roshan Godaliyadda, Prof. Parakrama Ekanayake, and Prof. Vijitha Herath
+            </li>
           </ul>
 
           <Link className={styles.link} to="/academic-record">

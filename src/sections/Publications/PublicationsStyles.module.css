@@ -66,22 +66,30 @@
   background: #fff;
 }
 
-/* The second figure sits on top of the first and fades in and out. */
-.figureImg + .figureImg { animation: figureSwap 9s ease-in-out infinite; }
+/* The figures are stacked. The second fades in over the first, the third over
+   the second, and the third then fades out to show the first again. */
+.figureImg:nth-child(2) { animation: figureTwo 9s ease-in-out infinite; }
+.figureImg:nth-child(3) { animation: figureThree 9s ease-in-out infinite; }
 
 .pubItem:hover .figureImg { animation-play-state: paused; }
 
-@keyframes figureSwap {
-  0%, 42% { opacity: 0; }
-  50%, 92% { opacity: 1; }
+@keyframes figureTwo {
+  0%, 28% { opacity: 0; }
+  33%, 67% { opacity: 1; }
+  67.1%, 100% { opacity: 0; }
+}
+
+@keyframes figureThree {
+  0%, 61% { opacity: 0; }
+  66%, 95% { opacity: 1; }
   100% { opacity: 0; }
 }
 
-/* No motion: show both figures, one above the other. */
+/* No motion: show all figures, one above the other. */
 @media (prefers-reduced-motion: reduce) {
   .figure { aspect-ratio: auto; }
   .figureImg { position: static; display: block; height: auto; }
-  .figureImg + .figureImg { animation: none; }
+  .figureImg:nth-child(n) { animation: none; }
 }
 
 .code {
@@ -114,6 +122,31 @@
 .you { color: var(--btn-color); font-weight: 500; }
 
 .meta { color: rgba(17,24,39,0.68); font-weight: 500; font-size: 0.9em; }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.linkButton {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--btn-color);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--btn-color);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.linkButton:hover,
+.linkButton:focus-visible {
+  background: var(--btn-color);
+  color: var(--btn-text-color);
+}
+
 @media (width >= 900px) {
   .groupTitle { font-size: 1.05rem; }
 }
